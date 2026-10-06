@@ -1,0 +1,46 @@
+
+{
+  // === Layer 1: Quizlet 호환 ===
+  "term": "reluctant",
+  "definition": "unwilling or hesitant to do something",
+  
+  // === Layer 2: 영어 학습 핵심 ===
+  // (영어 모국어 환경 학생용 - 영어 정의 사용)
+  "part_of_speech": "adjective",
+  "pronunciation": "/rɪˈlʌktənt/",
+  "collocations": ["reluctant to + verb", "reluctant about"],
+  "synonyms": ["hesitant", "unwilling"],
+  "antonyms": ["eager", "willing"],
+  "word_family": {
+    "noun": "reluctance",
+    "adverb": "reluctantly"
+  },
+  
+  // === 다국어 확장용 (Phase 2+) ===
+  "translations": {
+    "ko": null,  // 한국 학생 대상 확장 시
+    "zh": null,  // 중국어권 확장 시
+    "ms": null   // 말레이 확장 시
+  },
+  
+  // === Layer 3: 학습 시스템 ===
+  "level": 2,
+  "difficulty": 3,
+  "tags": ["emotion", "behavior"],
+  "source": "quizlet",
+  "source_id": "quizlet_set_12345",
+  
+  // === Layer 4: 예문 풀 ===
+  "example_sentences": [
+    {
+      "sentence": "She was reluctant to share her opinion in class.",
+      "context": "school",
+      "register": "neutral"
+    },
+    {
+      "sentence": "I'm reluctant to try durian for the first time.",
+      "context": "food",
+      "register": "casual"
+    }
+  ]
+}

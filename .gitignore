@@ -38,6 +38,7 @@ __pycache__/
 api/.venv/
 *.egg-info/
 api/.langgraph_api/
+api/uvicorn_*.txt
 
 # Claude
 .claude/
