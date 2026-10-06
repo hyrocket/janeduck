@@ -110,13 +110,22 @@ export default async function DecksPage() {
             {userId ? `${decks.length} deck${decks.length !== 1 ? "s" : ""}` : ""}
           </p>
           {userId && (
-            <Link
-              href="/starred"
-              className="flex items-center gap-1.5 text-xs font-medium text-yellow-600 bg-yellow-100 px-3 py-1.5 rounded-full hover:bg-yellow-200 hover:shadow-sm active:scale-95 transition-all duration-150"
-            >
-              <span className="text-sm leading-none">★</span>
-              Starred
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/dashboard"
+                className="flex items-center gap-1.5 text-xs font-medium text-yellow-600 bg-yellow-100 px-3 py-1.5 rounded-full hover:bg-yellow-200 hover:shadow-sm active:scale-95 transition-all duration-150"
+              >
+                <span className="text-sm leading-none">📊</span>
+                Progress
+              </Link>
+              <Link
+                href="/starred"
+                className="flex items-center gap-1.5 text-xs font-medium text-yellow-600 bg-yellow-100 px-3 py-1.5 rounded-full hover:bg-yellow-200 hover:shadow-sm active:scale-95 transition-all duration-150"
+              >
+                <span className="text-sm leading-none">★</span>
+                Starred
+              </Link>
+            </div>
           )}
         </div>
 
