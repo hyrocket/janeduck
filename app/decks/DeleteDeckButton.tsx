@@ -24,7 +24,7 @@ export function DeleteDeckButton({ deckId, deckName }: { deckId: string; deckNam
     <>
       <button
         onClick={(e) => { e.preventDefault(); setConfirm(true) }}
-        className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center text-gray-300 hover:text-red-400 hover:bg-red-50 rounded-full transition-colors opacity-0 group-hover:opacity-100"
+        className="absolute top-1 right-1 w-11 h-11 flex items-center justify-center text-gray-300 hover:text-red-400 hover:bg-red-50 active:text-red-400 active:bg-red-50 rounded-full transition-colors [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
         aria-label="Delete deck"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { deckCoverStyle } from "@/lib/deckCover"
 import { MasteryBar } from "@/components/ui/MasteryBar"
 import { CardEditSheet, type CardFormValues } from "@/components/cards/CardEditSheet"
 import { DeckInfoEditSheet } from "@/components/cards/DeckInfoEditSheet"
@@ -30,13 +31,6 @@ interface DeckInfo {
   icon: string | null
 }
 
-const LEVEL_GRADIENT = [
-  "from-sky-400 to-blue-500",
-  "from-violet-400 to-purple-500",
-  "from-amber-400 to-orange-500",
-  "from-rose-400 to-red-500",
-]
-const LEVEL_EMOJI = ["📗", "📘", "📙", "📕"]
 
 const RATING_META: Record<SelfEvalRating, { emoji: string; label: string }> = {
   dont_know: { emoji: "😵", label: "Don't know" },
@@ -133,7 +127,8 @@ export function DeckDetailClient({
           {/* Back arrow — aligned to top of icon */}
           <Link
             href="/decks"
-            className="mt-2 text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1 shrink-0"
+            aria-label="Back"
+            className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full shrink-0"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
@@ -150,8 +145,8 @@ export function DeckDetailClient({
             {currentIcon?.startsWith("data:") ? (
               <img src={currentIcon} alt="" className="w-full h-full object-cover" />
             ) : (
-              <div className={`w-full h-full flex items-center justify-center text-2xl bg-gradient-to-br ${LEVEL_GRADIENT[deck.level % LEVEL_GRADIENT.length]}`}>
-                {currentIcon ?? LEVEL_EMOJI[deck.level % LEVEL_EMOJI.length]}
+              <div className={`w-full h-full flex items-center justify-center text-2xl bg-gradient-to-br ${deckCoverStyle(deck.level).gradient}`}>
+                {currentIcon ?? deckCoverStyle(deck.level).emoji}
               </div>
             )}
           </button>
@@ -209,7 +204,7 @@ export function DeckDetailClient({
             <div className="flex items-center gap-1 shrink-0 mt-1">
               <button
                 onClick={() => setCardSheet({ mode: "add" })}
-                className="p-2 rounded-xl text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 transition-all"
+                className="w-11 h-11 flex items-center justify-center rounded-xl text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 transition-all"
                 aria-label="Add word"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -219,7 +214,7 @@ export function DeckDetailClient({
               </button>
               <button
                 onClick={() => setEditMode(v => !v)}
-                className={`p-2 rounded-xl transition-all ${
+                className={`w-11 h-11 flex items-center justify-center rounded-xl transition-all ${
                   editMode ? "bg-yellow-400 text-yellow-900" : "text-gray-400 hover:text-yellow-600 hover:bg-yellow-50"
                 }`}
                 aria-label="Toggle edit mode"
@@ -385,7 +380,7 @@ function FilterChip({ label, active, count, onClick }: { label: string; active: 
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
+      className={`flex items-center gap-1 px-3 min-h-[40px] rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0 ${
         active
           ? "bg-yellow-400 text-yellow-900 shadow-sm"
           : "bg-white text-gray-500 border border-gray-200 hover:border-yellow-300"

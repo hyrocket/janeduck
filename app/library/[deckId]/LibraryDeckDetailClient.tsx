@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { deckCoverStyle } from "@/lib/deckCover"
 
 export interface LibraryCard {
   id: string
@@ -20,13 +21,6 @@ interface LibraryDeckInfo {
   card_count: number
 }
 
-const COVER_STYLES = [
-  { gradient: "from-sky-400 to-blue-500" },
-  { gradient: "from-violet-400 to-purple-500" },
-  { gradient: "from-amber-400 to-orange-500" },
-  { gradient: "from-rose-400 to-red-500" },
-]
-const LEVEL_EMOJI = ["📗", "📘", "📙", "📕"]
 
 export function LibraryDeckDetailClient({
   deck,
@@ -51,8 +45,8 @@ export function LibraryDeckDetailClient({
     return () => clearTimeout(t)
   }, [toast])
 
-  const style = COVER_STYLES[(deck.level - 1) % COVER_STYLES.length] ?? COVER_STYLES[0]
-  const emoji = LEVEL_EMOJI[(deck.level - 1) % LEVEL_EMOJI.length] ?? "📗"
+  const style = deckCoverStyle(deck.level)
+  const emoji = style.emoji
 
   async function handleAdd(name: string) {
     if (!isLoggedIn) {
@@ -116,7 +110,8 @@ export function LibraryDeckDetailClient({
           {/* Back */}
           <a
             href="/library"
-            className="mt-2 text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1 shrink-0"
+            aria-label="Back"
+            className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full shrink-0"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
@@ -146,7 +141,7 @@ export function LibraryDeckDetailClient({
           <button
             onClick={() => handleAdd(deck.name)}
             disabled={adding}
-            className="flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-yellow-900 text-xs font-bold px-3 py-2 rounded-full transition-all disabled:opacity-60 shrink-0 mt-1"
+            className="flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-yellow-900 text-xs font-bold min-h-[44px] px-4 rounded-full transition-all disabled:opacity-60 shrink-0 mt-1"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" />

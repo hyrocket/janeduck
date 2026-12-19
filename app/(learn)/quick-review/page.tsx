@@ -1,6 +1,6 @@
 import { sql } from "@/lib/db"
 import { auth } from "@/auth"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { buildQueue } from "@/lib/srs/queue"
 
 export const dynamic = "force-dynamic"
@@ -13,7 +13,7 @@ interface Props {
 export default async function QuickReviewPage({ searchParams }: Props) {
   const deckId = searchParams.deckId
   const startCardId = searchParams.startCardId ?? null
-  if (!deckId) notFound()
+  if (!deckId) redirect("/decks")
 
   const session = await auth()
   const userId = session?.user?.id ?? null

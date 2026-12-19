@@ -118,7 +118,7 @@ export default function FlashCard({
     >
       {/* Star button */}
       <button
-        className="absolute top-3 right-3 z-10 p-2 rounded-full transition-all duration-150 hover:scale-125 hover:bg-yellow-50 active:scale-110"
+        className="absolute top-2 right-2 z-10 w-11 h-11 flex items-center justify-center rounded-full transition-all duration-150 hover:scale-125 hover:bg-yellow-50 active:scale-110"
         onClick={(e) => { e.stopPropagation(); onStar?.() }}
         onTouchEnd={(e) => e.stopPropagation()}
         aria-label={isStarred ? "Unstar card" : "Star card"}
@@ -130,7 +130,7 @@ export default function FlashCard({
 
       {/* Speaker button */}
       <button
-        className="absolute top-3 left-3 z-10 p-2 rounded-full transition-all duration-150 hover:scale-125 hover:bg-yellow-50 active:scale-110"
+        className="absolute top-2 left-2 z-10 w-11 h-11 flex items-center justify-center rounded-full transition-all duration-150 hover:scale-125 hover:bg-yellow-50 active:scale-110"
         onClick={handlePlayAudio}
         aria-label="Play pronunciation"
         disabled={audioLoading}

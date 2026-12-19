@@ -55,7 +55,7 @@ export default async function LandingPage() {
         <div className="mt-10 w-full max-w-xs space-y-3">
           <Link
             href="/login"
-            className="block w-full bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-white font-semibold text-base py-4 rounded-2xl text-center transition-colors shadow-md"
+            className="block w-full bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-yellow-900 font-bold text-base py-4 rounded-2xl text-center transition-colors shadow-md"
           >
             Sign in with Google
           </Link>

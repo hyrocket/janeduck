@@ -51,7 +51,7 @@ export default async function StarredPage() {
             </h1>
           </Link>
           <form action={async () => { "use server"; await signOut({ redirectTo: "/" }) }}>
-            <button type="submit" className="text-xs text-gray-400 hover:text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+            <button type="submit" className="inline-flex items-center min-h-[44px] text-xs text-gray-400 hover:text-gray-600 px-4 rounded-xl hover:bg-gray-100 transition-colors">
               Sign out
             </button>
           </form>
@@ -59,7 +59,7 @@ export default async function StarredPage() {
 
         {/* Section header */}
         <div className="flex items-center gap-3 mb-6">
-          <Link href="/decks" className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1">
+          <Link href="/decks" aria-label="Back" className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
             </svg>

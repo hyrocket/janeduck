@@ -1,9 +1,10 @@
 import Image from "next/image"
+import Link from "next/link"
 import { signIn } from "@/auth"
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-yellow-50">
+    <div className="min-h-screen flex items-center justify-center bg-yellow-50 px-4">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
         <h1 className="text-2xl font-bold text-center text-yellow-500 mb-2 flex items-center justify-center gap-2">
           JaneDuck
@@ -43,6 +44,12 @@ export default function LoginPage() {
             Sign in with Google
           </button>
         </form>
+        <Link
+          href="/decks"
+          className="mt-3 flex items-center justify-center min-h-[44px] text-sm text-gray-500 hover:text-gray-700 transition-colors"
+        >
+          Continue without signing in
+        </Link>
       </div>
     </div>
   )

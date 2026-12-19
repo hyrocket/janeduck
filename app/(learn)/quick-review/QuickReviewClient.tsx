@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { signOut } from "next-auth/react"
 import FlashCard from "@/components/Card/FlashCard"
 import SelfEvalButtons from "@/components/Card/SelfEvalButtons"
 import type { SelfEvalRating } from "@/lib/types"
@@ -170,7 +169,7 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
       <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={() => router.push(backHref)}
-          className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1"
+          className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full"
           aria-label="Back to decks"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -183,23 +182,17 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
           <p className="text-xs text-gray-400">{index + 1} / {cards.length}</p>
         </div>
 
-        <div className="shrink-0">
-          {isAuthed ? (
-            <button
-              onClick={() => signOut({ redirectTo: "/login" })}
-              className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
-            >
-              Sign out
-            </button>
-          ) : (
+        {/* Sign out lives on My Decks only — a tap here mid-study would end the session by accident. */}
+        {!isAuthed && (
+          <div className="shrink-0">
             <Link
               href="/login"
-              className="text-xs font-medium text-yellow-600 hover:text-yellow-700 transition-colors"
+              className="inline-flex items-center min-h-[44px] px-2 -mr-2 text-xs font-medium text-yellow-600 hover:text-yellow-700 transition-colors"
             >
               Sign in
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Progress bar */}
@@ -219,7 +212,7 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
             onClick={goPrev}
             disabled={index === 0}
             className="absolute left-0 top-1/2 -translate-y-1/2 z-10
-                       w-10 h-10 flex items-center justify-center
+                       w-11 h-11 flex items-center justify-center
                        bg-white hover:bg-yellow-50 rounded-full shadow-md
                        text-gray-400 hover:text-yellow-500
                        disabled:opacity-20 disabled:cursor-not-allowed
@@ -253,7 +246,7 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
             onClick={goNext}
             disabled={index === cards.length - 1}
             className="absolute right-0 top-1/2 -translate-y-1/2 z-10
-                       w-10 h-10 flex items-center justify-center
+                       w-11 h-11 flex items-center justify-center
                        bg-white hover:bg-yellow-50 rounded-full shadow-md
                        text-gray-400 hover:text-yellow-500
                        disabled:opacity-20 disabled:cursor-not-allowed
@@ -287,7 +280,7 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
       </div>
 
       {/* Self-eval buttons — always visible, highlights current rating */}
-      <div className="pb-5 pt-1">
+      <div className="pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <SelfEvalButtons onRate={handleRate} disabled={saving} currentRating={currentRating} />
       </div>
 

@@ -568,7 +568,7 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
       <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={handleBack}
-          className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1"
+          className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full"
           aria-label="Back"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -694,7 +694,7 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
 
       {/* ── Input area ──────────────────────────────────────── */}
       {phase === "awaiting_input" && (
-        <div className="bg-white border-t border-gray-100 px-4 py-3 shadow-[0_-1px_3px_rgba(0,0,0,0.04)]">
+        <div className="bg-white border-t border-gray-100 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(0,0,0,0.04)]">
           {validationError && (
             <p className="text-xs text-red-500 mb-2 px-1">{validationError}</p>
           )}
@@ -708,9 +708,9 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
                 e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`
               }}
               onKeyDown={handleKeyDown}
-              placeholder={`Write your sentence using "${card.word}"…`}
+              placeholder="Write your sentence…"
               rows={1}
-              className="flex-1 resize-none rounded-2xl border border-gray-200 px-4 py-3 text-sm text-gray-800 placeholder-gray-300 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100 transition-colors leading-relaxed overflow-hidden"
+              className="flex-1 resize-none rounded-2xl border border-gray-200 px-4 py-3 text-base text-gray-800 placeholder-gray-300 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100 transition-colors leading-relaxed overflow-hidden"
               style={{ minHeight: "44px", maxHeight: "120px" }}
             />
             <button
@@ -725,7 +725,7 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
               </svg>
             </button>
           </div>
-          <p className="text-xs text-gray-300 mt-1.5 px-1">Enter to send · Shift+Enter for new line</p>
+          <p className="hidden [@media(hover:hover)]:block text-xs text-gray-300 mt-1.5 px-1">Enter to send · Shift+Enter for new line</p>
         </div>
       )}
 

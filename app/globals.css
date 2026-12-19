@@ -17,7 +17,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 @keyframes slideFromRight {
@@ -36,4 +36,14 @@ body {
   /* cubic-bezier(0.22,1,0.36,1) = ease-out-expo: fast start, silky finish */
   .animate-slide-from-right { animation: slideFromRight 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
   .animate-slide-from-left  { animation: slideFromLeft  0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+/* iOS Safari zooms the page when a form field under 16px gets focus.
+   Keep fields at 16px on touch devices; desktop keeps the smaller design sizes. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }

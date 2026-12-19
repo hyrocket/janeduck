@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { deckCoverStyle } from "@/lib/deckCover"
 
 interface LibraryDeck {
   id: string
@@ -86,18 +87,12 @@ export function LibraryClient({
     }
   }
 
-  const COVER_STYLES = [
-    { gradient: "from-sky-400 to-blue-500" },
-    { gradient: "from-violet-400 to-purple-500" },
-    { gradient: "from-amber-400 to-orange-500" },
-    { gradient: "from-rose-400 to-red-500" },
-  ]
 
   return (
     <>
       <div className="space-y-3">
         {decks.map((deck) => {
-          const style = COVER_STYLES[(deck.level - 1) % COVER_STYLES.length] ?? COVER_STYLES[0]
+          const style = deckCoverStyle(deck.level)
           const isAdding = adding === deck.id
 
           return (
@@ -112,7 +107,7 @@ export function LibraryClient({
                 <div
                   className={`w-14 h-[4.5rem] rounded-xl bg-gradient-to-br ${style.gradient} flex items-center justify-center text-2xl shrink-0 shadow-sm`}
                 >
-                  📗
+                  {style.emoji}
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -134,7 +129,7 @@ export function LibraryClient({
               <button
                 onClick={() => handleAdd(deck.id, deck.name)}
                 disabled={isAdding}
-                className="flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-yellow-900 text-xs font-bold px-3 py-2 rounded-full transition-all disabled:opacity-60 shrink-0"
+                className="flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-yellow-900 text-xs font-bold min-h-[44px] px-4 rounded-full transition-all disabled:opacity-60 shrink-0"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2" />

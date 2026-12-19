@@ -34,12 +34,12 @@ export default async function LibraryPage() {
           </div>
           {session ? (
             <form action={async () => { "use server"; await signOut({ redirectTo: "/" }) }}>
-              <button type="submit" className="text-xs text-gray-400 hover:text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+              <button type="submit" className="inline-flex items-center min-h-[44px] text-xs text-gray-400 hover:text-gray-600 px-4 rounded-xl hover:bg-gray-100 transition-colors">
                 Sign out
               </button>
             </form>
           ) : (
-            <Link href="/login" className="text-xs font-medium text-yellow-600 bg-yellow-100 hover:bg-yellow-200 px-3 py-1.5 rounded-lg transition-colors">
+            <Link href="/login" className="inline-flex items-center min-h-[44px] text-xs font-medium text-yellow-600 bg-yellow-100 hover:bg-yellow-200 px-4 rounded-xl transition-colors">
               Sign in
             </Link>
           )}

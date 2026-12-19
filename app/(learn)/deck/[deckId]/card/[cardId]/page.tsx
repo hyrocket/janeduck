@@ -67,7 +67,8 @@ export default async function CardDetailPage({ params }: Props) {
         <div className="flex items-center gap-3 mb-6">
           <Link
             href={`/deck/${deckId}`}
-            className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform p-1 -ml-1"
+            aria-label="Back"
+            className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />

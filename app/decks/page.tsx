@@ -1,21 +1,16 @@
 import { sql } from "@/lib/db"
 import { auth } from "@/auth"
 import Link from "next/link"
+import { deckCoverStyle } from "@/lib/deckCover"
 import Image from "next/image"
 import { signOut } from "@/auth"
 import { DeleteDeckButton } from "./DeleteDeckButton"
 
 export const dynamic = "force-dynamic"
 
-const COVER_STYLES: { gradient: string; emoji: string }[] = [
-  { gradient: "from-sky-400 to-blue-500",     emoji: "📗" },
-  { gradient: "from-violet-400 to-purple-500", emoji: "📘" },
-  { gradient: "from-amber-400 to-orange-500",  emoji: "📙" },
-  { gradient: "from-rose-400 to-red-500",      emoji: "📕" },
-]
 
 function DeckCover({ level, icon }: { level: number; icon?: string | null }) {
-  const style = COVER_STYLES[(level - 1) % COVER_STYLES.length] ?? COVER_STYLES[0]
+  const style = deckCoverStyle(level)
   if (icon?.startsWith("data:")) {
     return (
       <div className="w-14 h-[4.5rem] rounded-xl overflow-hidden shrink-0 shadow-sm">
@@ -80,12 +75,12 @@ export default async function DecksPage() {
           </div>
           {session ? (
             <form action={async () => { "use server"; await signOut({ redirectTo: "/" }) }}>
-              <button type="submit" className="text-xs text-gray-400 hover:text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+              <button type="submit" className="inline-flex items-center min-h-[44px] text-xs text-gray-400 hover:text-gray-600 px-4 rounded-xl hover:bg-gray-100 transition-colors">
                 Sign out
               </button>
             </form>
           ) : (
-            <Link href="/login" className="text-xs font-medium text-yellow-600 bg-yellow-100 hover:bg-yellow-200 px-3 py-1.5 rounded-lg transition-colors">
+            <Link href="/login" className="inline-flex items-center min-h-[44px] text-xs font-medium text-yellow-600 bg-yellow-100 hover:bg-yellow-200 px-4 rounded-xl transition-colors">
               Sign in
             </Link>
           )}
@@ -133,7 +128,7 @@ export default async function DecksPage() {
         {!userId && (
           <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 mb-4 shadow-sm">
             <p className="text-xs text-gray-500">Sign in to save your progress</p>
-            <Link href="/login" className="text-xs font-bold text-yellow-600 hover:text-yellow-700 transition-colors">
+            <Link href="/login" className="inline-flex items-center min-h-[44px] -my-3 px-2 -mr-2 text-xs font-bold text-yellow-600 hover:text-yellow-700 transition-colors">
               Sign in →
             </Link>
           </div>
