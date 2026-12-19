@@ -233,14 +233,14 @@ export function DeckDetailClient({
       <div className="flex gap-3 mb-5">
         <a
           href={`/quick-review?deckId=${deck.id}`}
-          className="flex-1 flex items-center justify-center gap-2 py-4 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 text-sm font-bold rounded-2xl shadow-sm transition-all active:scale-95"
+          className="btn-primary flex-1 py-4 font-bold"
         >
           ⚡ Quick Review
         </a>
         <button
           onClick={goToWriting}
           disabled={cards.length === 0}
-          className="flex-1 flex items-center justify-center gap-2 py-4 bg-white border-2 border-yellow-300 hover:bg-yellow-50 text-yellow-700 text-sm font-bold rounded-2xl shadow-sm transition-all active:scale-95 disabled:opacity-40"
+          className="btn-secondary flex-1 py-4 font-bold shadow-sm"
         >
           ✏️ Writing
         </button>
@@ -273,7 +273,7 @@ export function DeckDetailClient({
       )}
 
       {/* ── Card list ── */}
-      <div className="space-y-2">
+      <div className="grid gap-2 md:grid-cols-2">
         {filtered.map(card => (
           <div key={card.id} className="flex items-stretch gap-2">
             {/* Main card button */}

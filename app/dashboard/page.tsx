@@ -101,7 +101,7 @@ export default async function DashboardPage() {
 
   return (
     <main className="min-h-screen bg-yellow-50">
-      <div className="max-w-lg md:max-w-2xl mx-auto px-4 py-8 md:px-8">
+      <div className="page-wide py-8">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <Link

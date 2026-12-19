@@ -565,7 +565,8 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
   return (
     <div className={`flex flex-col h-full ${isExiting ? "animate-slide-down-exit" : "animate-slide-up-enter"}`}>
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 shadow-sm">
+      <div className="sticky top-0 z-10 bg-white border-b border-gray-100 shadow-sm">
+      <div className="page-focus px-4 py-3 flex items-center gap-3">
         <button
           onClick={handleBack}
           className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full"
@@ -590,9 +591,11 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
             : <MasteryDots level={card.mastery} />}
         </div>
       </div>
+      </div>
 
       {/* ── Chat window ─────────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+      <div className="flex-1 overflow-y-auto">
+      <div className="page-focus px-4 py-4 space-y-4">
 
         {/* Loading state */}
         {phase === "loading" && !error && (
@@ -691,10 +694,12 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
 
         <div ref={bottomRef} className="h-2" />
       </div>
+      </div>
 
       {/* ── Input area ──────────────────────────────────────── */}
       {phase === "awaiting_input" && (
-        <div className="bg-white border-t border-gray-100 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(0,0,0,0.04)]">
+        <div className="bg-white border-t border-gray-100 shadow-[0_-1px_3px_rgba(0,0,0,0.04)]">
+        <div className="page-focus px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           {validationError && (
             <p className="text-xs text-red-500 mb-2 px-1">{validationError}</p>
           )}
@@ -726,6 +731,7 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
             </button>
           </div>
           <p className="hidden [@media(hover:hover)]:block text-xs text-gray-300 mt-1.5 px-1">Enter to send · Shift+Enter for new line</p>
+        </div>
         </div>
       )}
 

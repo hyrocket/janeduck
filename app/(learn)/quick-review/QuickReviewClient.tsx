@@ -166,7 +166,8 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
   return (
     <div className="flex flex-col h-full">
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 shadow-sm">
+      <div className="sticky top-0 z-10 bg-white border-b border-gray-100 shadow-sm">
+      <div className="page-focus px-4 py-3 flex items-center gap-3">
         <button
           onClick={() => router.push(backHref)}
           className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full"
@@ -194,7 +195,9 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
           </div>
         )}
       </div>
+      </div>
 
+      <div className="page-focus flex-1 flex flex-col min-h-0">
       {/* Progress bar */}
       <div className="mx-4 mt-2 h-1 bg-gray-100 rounded-full overflow-hidden">
         <div
@@ -282,6 +285,7 @@ export default function QuickReviewClient({ cards, deckName, isAuthed, backHref 
       {/* Self-eval buttons — always visible, highlights current rating */}
       <div className="pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <SelfEvalButtons onRate={handleRate} disabled={saving} currentRating={currentRating} />
+      </div>
       </div>
 
       {/* Toast */}

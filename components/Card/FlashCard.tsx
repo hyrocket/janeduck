@@ -110,7 +110,7 @@ export default function FlashCard({
 
   return (
     <div
-      className="w-full max-w-lg mx-auto relative"
+      className="w-full mx-auto relative"
       style={{ perspective: "1000px" }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -153,7 +153,7 @@ export default function FlashCard({
         style={{
           transformStyle: "preserve-3d",
           transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-          height: "clamp(240px, 40vh, 360px)",
+          height: "clamp(240px, 42vh, 460px)",
         }}
       >
         {/* Front */}

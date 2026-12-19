@@ -141,7 +141,7 @@ export function LibraryDeckDetailClient({
           <button
             onClick={() => handleAdd(deck.name)}
             disabled={adding}
-            className="flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 active:scale-95 text-yellow-900 text-xs font-bold min-h-[44px] px-4 rounded-full transition-all disabled:opacity-60 shrink-0 mt-1"
+            className="btn-primary gap-1.5 text-xs font-bold rounded-full shrink-0 mt-1"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -154,7 +154,7 @@ export function LibraryDeckDetailClient({
       </div>
 
       {/* Card list */}
-      <div className="space-y-2">
+      <div className="grid gap-2 md:grid-cols-2">
         {cards.map((card) => (
           <div
             key={card.id}

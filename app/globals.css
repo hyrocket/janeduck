@@ -29,6 +29,25 @@ body {
   to   { opacity: 1; transform: translateX(0); }
 }
 
+@layer components {
+  /* Page widths — two only.
+     wide: browse pages (lists, dashboard). focus: study screens (cards, writing). */
+  .page-wide  { @apply mx-auto w-full max-w-lg px-4 md:max-w-3xl md:px-8; }
+  .page-focus { @apply mx-auto w-full max-w-lg md:max-w-2xl; }
+
+  /* Buttons — every one at least 44px tall for touch. */
+  .btn-primary,
+  .btn-secondary,
+  .btn-soft,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-2xl font-semibold text-sm transition-colors active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-primary   { @apply bg-yellow-400 text-yellow-900 hover:bg-yellow-500 shadow-sm; }
+  .btn-secondary { @apply bg-white text-yellow-700 border-2 border-yellow-300 hover:bg-yellow-50; }
+  .btn-soft      { @apply bg-yellow-100 text-yellow-700 hover:bg-yellow-200; }
+  .btn-ghost     { @apply text-gray-500 font-medium hover:text-gray-700 hover:bg-gray-100; }
+}
+
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .no-scrollbar::-webkit-scrollbar { display: none; }

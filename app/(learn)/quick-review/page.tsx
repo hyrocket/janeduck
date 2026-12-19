@@ -62,8 +62,8 @@ export default async function QuickReviewPage({ searchParams }: Props) {
   }
 
   return (
-    <main className="bg-yellow-50 min-h-screen">
-      <div className="max-w-lg mx-auto h-screen flex flex-col">
+    <main className="bg-yellow-50 h-dvh">
+      <div className="h-full flex flex-col">
         <QuickReviewClient
           cards={queue}
           deckName={deckName}

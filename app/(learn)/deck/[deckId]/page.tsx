@@ -1,8 +1,7 @@
 import { sql } from "@/lib/db"
 import { auth } from "@/auth"
 import { notFound } from "next/navigation"
-import Link from "next/link"
-import Image from "next/image"
+import { AppHeader } from "@/components/ui/AppHeader"
 import { DeckDetailClient, type DeckCard } from "./DeckDetailClient"
 
 export const dynamic = "force-dynamic"
@@ -41,16 +40,8 @@ export default async function DeckDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-yellow-50">
-      <div className="max-w-lg mx-auto px-4 py-8">
-        {/* JaneDuck logo */}
-        <div className="flex items-center justify-between mb-6">
-          <Link href="/">
-            <h1 className="text-xl font-bold text-yellow-500 flex items-center gap-2">
-              JaneDuck
-              <Image src="/logo-small.png" alt="" width={36} height={36} />
-            </h1>
-          </Link>
-        </div>
+      <div className="page-wide py-8">
+        <AppHeader className="mb-6" />
 
         <DeckDetailClient
           deck={{

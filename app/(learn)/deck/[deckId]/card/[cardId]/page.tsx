@@ -52,7 +52,7 @@ export default async function CardDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-yellow-50">
-      <div className="max-w-lg mx-auto px-4 py-8">
+      <div className="page-focus px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <Link href="/">
