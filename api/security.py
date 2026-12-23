@@ -39,10 +39,9 @@ def verify_user_token(token: str, now: Optional[float] = None) -> Optional[str]:
         return None
 
 
-async def require_user(authorization: str = Header(default="")) -> str:
+async def require_user(x_janeduck_user: str = Header(default="")) -> str:
     """FastAPI dependency: the signed-in user's id, or 401."""
-    scheme, _, token = authorization.partition(" ")
-    user_id = verify_user_token(token) if scheme == "Bearer" else None
+    user_id = verify_user_token(x_janeduck_user)
     if user_id is None:
         raise HTTPException(401, "Not signed in")
     return user_id

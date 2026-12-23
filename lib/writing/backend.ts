@@ -35,7 +35,8 @@ export async function forwardToWriting(path: "start" | "submit" | "action", user
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${signUserToken(userId)}`,
+        // Not "Authorization": fetch drops that header when a redirect changes the domain.
+        "X-JaneDuck-User": signUserToken(userId),
       },
       body: JSON.stringify(body),
       cache: "no-store",

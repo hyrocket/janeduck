@@ -45,5 +45,5 @@ def test_rejects_expired_changed_or_malformed_tokens(monkeypatch):
 def test_writing_endpoints_need_a_token(path, body):
     client = TestClient(index.fastapi_app)
     assert client.post(path, json=body).status_code == 401
-    assert client.post(path, json=body, headers={"Authorization": f"Bearer {TOKEN_FROM_NEXT}"}).status_code == 401
+    assert client.post(path, json=body, headers={"X-JaneDuck-User": TOKEN_FROM_NEXT}).status_code == 401
     assert time.time() > 1_700_000_061
