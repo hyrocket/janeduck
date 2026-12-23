@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { deckCoverStyle } from "@/lib/deckCover"
+import { WordSearch, matchesWord } from "@/components/ui/WordSearch"
 
 export interface LibraryCard {
   id: string
@@ -38,6 +39,8 @@ export function LibraryDeckDetailClient({
   const [modalError, setModalError] = useState("")
   const [modalLoading, setModalLoading] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [query, setQuery] = useState("")
+  const shown = cards.filter(c => matchesWord(c, query))
 
   useEffect(() => {
     if (!toast) return
@@ -153,9 +156,14 @@ export function LibraryDeckDetailClient({
         </div>
       </div>
 
+      {cards.length > 12 && <WordSearch value={query} onChange={setQuery} total={cards.length} />}
+      {query.trim() && shown.length === 0 && (
+        <p className="text-sm text-gray-400 text-center py-10">No words match &ldquo;{query.trim()}&rdquo;.</p>
+      )}
+
       {/* Card list */}
       <div className="grid gap-2 md:grid-cols-2">
-        {cards.map((card) => (
+        {shown.map((card) => (
           <div
             key={card.id}
             className="flex items-start gap-3 bg-white rounded-2xl px-4 py-3.5 shadow-sm"

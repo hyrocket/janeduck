@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { auth, signOut } from "@/auth"
+import { HeaderNav } from "./nav"
 
 /** Top bar shared by the browse pages (My Decks, Library, deck details). */
 export async function AppHeader({ className = "mb-6" }: { className?: string }) {
@@ -18,6 +19,8 @@ export async function AppHeader({ className = "mb-6" }: { className?: string }) 
         </Link>
         {firstName && <p className="text-xs text-gray-400 mt-0.5">Hi, {firstName}</p>}
       </div>
+      <div className="flex items-center gap-3">
+      <HeaderNav />
       {session ? (
         <form action={async () => { "use server"; await signOut({ redirectTo: "/" }) }}>
           <button type="submit" className="btn-ghost text-xs">Sign out</button>
@@ -25,6 +28,7 @@ export async function AppHeader({ className = "mb-6" }: { className?: string }) 
       ) : (
         <Link href="/login" className="btn-soft text-xs">Sign in</Link>
       )}
+      </div>
     </header>
   )
 }

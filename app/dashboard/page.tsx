@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db"
 import { auth } from "@/auth"
 import Link from "next/link"
+import { AppHeader } from "@/components/ui/AppHeader"
 import { redirect } from "next/navigation"
 
 export const dynamic = "force-dynamic"
@@ -102,17 +103,9 @@ export default async function DashboardPage() {
   return (
     <main className="min-h-screen bg-yellow-50">
       <div className="page-wide py-8">
-        {/* Header */}
+        <AppHeader className="mb-8" />
+
         <div className="flex items-center gap-3 mb-6">
-          <Link
-            href="/decks"
-            aria-label="Back to My Decks"
-            className="w-11 h-11 -ml-3 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </Link>
           <div>
             <h1 className="text-xl font-bold text-gray-800">My Progress</h1>
             {session.user.name && (
@@ -149,7 +142,7 @@ export default async function DashboardPage() {
                   <div key={b.label} className={b.color} style={{ width: `${(b.n / studied) * 100}%` }} />
                 ))}
               </div>
-              <div className="grid grid-cols-4 gap-2 mt-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 mt-3">
                 {buckets.map(b => (
                   <div key={b.label} className="flex items-center gap-1.5">
                     <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${b.color}`} />
@@ -169,12 +162,12 @@ export default async function DashboardPage() {
               const total = d.writings + d.reviews
               return (
                 <div key={d.day} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                  {total > 0 && <span className="text-[10px] text-gray-400">{total}</span>}
+                  {total > 0 && <span className="text-xs text-gray-400">{total}</span>}
                   <div className="w-full max-w-8 flex flex-col justify-end rounded-md overflow-hidden bg-gray-100" style={{ height: "72%" }}>
                     <div className="bg-yellow-200" style={{ height: `${(d.reviews / weekMax) * 100}%` }} />
                     <div className="bg-yellow-500" style={{ height: `${(d.writings / weekMax) * 100}%` }} />
                   </div>
-                  <span className={`text-[10px] ${d.day === today ? "font-bold text-yellow-600" : "text-gray-400"}`}>
+                  <span className={`text-xs ${d.day === today ? "font-bold text-yellow-600" : "text-gray-400"}`}>
                     {weekdayLabel(d.day)}
                   </span>
                 </div>
@@ -254,7 +247,7 @@ function StatTile({ label, value, accent, sub }: { label: string; value: number;
         {value}{accent && <span className="text-lg ml-1">{accent}</span>}
       </p>
       <p className="text-xs text-gray-500 mt-1">{label}</p>
-      {sub && <p className="text-[11px] text-gray-400 mt-0.5">{sub}</p>}
+      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
     </div>
   )
 }

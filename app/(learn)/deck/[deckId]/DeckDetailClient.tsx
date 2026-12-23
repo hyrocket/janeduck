@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { deckCoverStyle } from "@/lib/deckCover"
+import { WordSearch, matchesWord } from "@/components/ui/WordSearch"
 import { MasteryBar } from "@/components/ui/MasteryBar"
 import { CardEditSheet, type CardFormValues } from "@/components/cards/CardEditSheet"
 import { DeckInfoEditSheet } from "@/components/cards/DeckInfoEditSheet"
@@ -46,13 +47,16 @@ export function DeckDetailClient({
   deck,
   cards,
   isOwner,
+  isAuthed,
 }: {
   deck: DeckInfo
   cards: DeckCard[]
   isOwner: boolean
+  isAuthed: boolean
 }) {
   const router = useRouter()
   const [filter, setFilter]         = useState<Filter>("all")
+  const [query, setQuery]           = useState("")
   const [editMode, setEditMode]     = useState(false)
   const [cardSheet, setCardSheet]   = useState<CardSheetState>(null)
   const [infoSheet, setInfoSheet]   = useState(false)
@@ -70,10 +74,11 @@ export function DeckDetailClient({
   )
   const hasStarred = cards.some(c => c.is_starred)
 
-  const filtered =
+  const byFilter =
     filter === "all"     ? cards :
     filter === "starred" ? cards.filter(c => c.is_starred) :
                            cards.filter(c => c.last_self_eval_rating === filter)
+  const filtered = byFilter.filter(c => matchesWord(c, query))
 
   function goToWriting() {
     const queue = cards.map(c => ({
@@ -246,6 +251,9 @@ export function DeckDetailClient({
         </button>
       </div>
 
+      {/* ── Search (long decks only) ── */}
+      {cards.length > 12 && <WordSearch value={query} onChange={setQuery} total={cards.length} />}
+
       {/* ── Filter chips ── */}
       {(ratingsPresent.size > 0 || hasStarred) && (
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-4">
@@ -270,6 +278,10 @@ export function DeckDetailClient({
             />
           )}
         </div>
+      )}
+
+      {query.trim() && filtered.length === 0 && (
+        <p className="text-sm text-gray-400 text-center py-10">No words match &ldquo;{query.trim()}&rdquo;.</p>
       )}
 
       {/* ── Card list ── */}
@@ -302,7 +314,7 @@ export function DeckDetailClient({
               </div>
               <div className="flex flex-col items-end justify-between self-stretch shrink-0 py-0.5">
                 <span className={`text-base leading-none ${card.is_starred ? "text-yellow-400" : "invisible"}`}>★</span>
-                <MasteryBar level={card.mastery_level ?? 0} />
+                {isAuthed && <MasteryBar level={card.mastery_level ?? 0} />}
               </div>
             </button>
 

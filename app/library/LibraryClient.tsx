@@ -118,7 +118,7 @@ export function LibraryClient({
                     </span>
                   </div>
                   {deck.description && (
-                    <p className="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-gray-400 mt-1 line-clamp-1 md:line-clamp-2 leading-relaxed">
                       {deck.description}
                     </p>
                   )}

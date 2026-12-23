@@ -7,12 +7,7 @@
   --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* The app is light-only: every page paints its own light background, so no dark palette. */
 
 body {
   color: var(--foreground);
@@ -46,6 +41,13 @@ body {
   .btn-secondary { @apply bg-white text-yellow-700 border-2 border-yellow-300 hover:bg-yellow-50; }
   .btn-soft      { @apply bg-yellow-100 text-yellow-700 hover:bg-yellow-200; }
   .btn-ghost     { @apply text-gray-500 font-medium hover:text-gray-700 hover:bg-gray-100; }
+}
+
+/* With the bottom tab bar on screen, full-height pages end above it instead of scrolling under it. */
+@media (max-width: 1023.98px) {
+  body:has([data-bottom-nav]) main.min-h-screen {
+    min-height: calc(100vh - 4.5rem - env(safe-area-inset-bottom));
+  }
 }
 
 @layer utilities {

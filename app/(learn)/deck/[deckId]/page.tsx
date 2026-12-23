@@ -54,6 +54,7 @@ export default async function DeckDetailPage({ params }: Props) {
           }}
           cards={cards}
           isOwner={isOwner}
+          isAuthed={userId !== null}
         />
       </div>
     </main>

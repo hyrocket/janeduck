@@ -61,41 +61,10 @@ export default async function DecksPage() {
       <div className="page-wide py-8">
         <AppHeader className="mb-8" />
 
-        {/* Tabs */}
-        <div className="flex bg-white rounded-2xl p-1 shadow-sm mb-6">
-          <span className="flex-1 text-center text-sm font-bold py-2 rounded-xl bg-yellow-400 text-yellow-900">
-            My Decks
-          </span>
-          <Link
-            href="/library"
-            className="flex-1 text-center text-sm font-medium py-2 rounded-xl text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            Library
-          </Link>
-        </div>
-
-        {/* Starred shortcut */}
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-xs text-gray-400">
-            {userId ? `${decks.length} deck${decks.length !== 1 ? "s" : ""}` : ""}
-          </p>
+        <div className="flex items-baseline justify-between mb-4">
+          <h2 className="text-lg font-bold text-gray-800">My Decks</h2>
           {userId && (
-            <div className="flex items-center gap-2">
-              <Link
-                href="/dashboard"
-                className="flex items-center gap-1.5 text-xs font-medium text-yellow-600 bg-yellow-100 px-3 py-1.5 rounded-full hover:bg-yellow-200 hover:shadow-sm active:scale-95 transition-all duration-150"
-              >
-                <span className="text-sm leading-none">📊</span>
-                Progress
-              </Link>
-              <Link
-                href="/starred"
-                className="flex items-center gap-1.5 text-xs font-medium text-yellow-600 bg-yellow-100 px-3 py-1.5 rounded-full hover:bg-yellow-200 hover:shadow-sm active:scale-95 transition-all duration-150"
-              >
-                <span className="text-sm leading-none">★</span>
-                Starred
-              </Link>
-            </div>
+            <p className="text-xs text-gray-400">{decks.length} deck{decks.length !== 1 ? "s" : ""}</p>
           )}
         </div>
 
@@ -145,7 +114,7 @@ export default async function DecksPage() {
                         </span>
                       </div>
                       {deck.description && (
-                        <p className="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-gray-400 mt-1 line-clamp-1 md:line-clamp-2 leading-relaxed">
                           {deck.description as string}
                         </p>
                       )}

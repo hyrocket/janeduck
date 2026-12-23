@@ -45,11 +45,6 @@ export default async function StarredPage() {
 
         {/* Section header */}
         <div className="flex items-center gap-3 mb-6">
-          <Link href="/decks" aria-label="Back" className="text-gray-400 hover:text-gray-600 active:scale-90 transition-transform w-11 h-11 -ml-3 flex items-center justify-center rounded-full">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </Link>
           <div className="flex-1">
             <h2 className="text-lg font-bold text-gray-800">Starred Words</h2>
             <p className="text-xs text-gray-400">{rows.length} word{rows.length !== 1 ? "s" : ""}</p>
@@ -57,7 +52,7 @@ export default async function StarredPage() {
           {rows.length > 0 && (
             <Link
               href="/starred/review"
-              className="flex items-center gap-1.5 px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 text-sm font-semibold rounded-full shadow-sm transition-all active:scale-95"
+              className="btn-primary gap-1.5 rounded-full"
             >
               ✏️ Review All
             </Link>
