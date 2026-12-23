@@ -59,9 +59,10 @@ interface Props {
   word: string
   definition: string
   mastery: number
-  userId: string | null
   sessionId: string | null
 }
+
+const SIGNED_OUT = "You're signed out. Please sign in again to keep writing."
 
 // ── Sub-components ────────────────────────────────────────────
 
@@ -322,7 +323,7 @@ function ThinkingBubble() {
 
 // ── Main component ────────────────────────────────────────────
 
-export default function WritingClient({ cardId, word, definition, mastery, userId, sessionId }: Props) {
+export default function WritingClient({ cardId, word, definition, mastery, sessionId }: Props) {
   const router = useRouter()
   const [phase, setPhase] = useState<Phase>("loading")
   const [threadId, setThreadId] = useState<string | null>(null)
@@ -332,18 +333,10 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
   const [currentScaffold, setCurrentScaffold] = useState<ScaffoldLevel>("high")
   const [error, setError] = useState<string | null>(null)
   const [card, setCard] = useState<CardData>({ cardId, word, definition, mastery })
-  const [toast, setToast] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const startedRef = useRef(false)
   const sessionWordIndexRef = useRef(0)
-
-  const isGuest = !userId
-
-  const showToast = (msg: string) => {
-    setToast(msg)
-    setTimeout(() => setToast(null), 2500)
-  }
 
   useEffect(() => {
     if (startedRef.current) return
@@ -397,14 +390,14 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           card_id: active.cardId,
-          word:    active.word,
-          definition: active.definition,
-          user_id: userId,
           session_id: sessionId,
-          mastery_level: active.mastery,
           is_first_word_in_session: sessionWordIndexRef.current === 0,
         }),
       })
+      if (res.status === 401) {
+        setError(SIGNED_OUT)
+        return
+      }
       if (!res.ok) throw new Error("Failed to start writing session")
       const data = await res.json()
 
@@ -471,6 +464,8 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
         body: JSON.stringify({ thread_id: threadId, user_text: userText }),
       })
       const data = await res.json()
+      if (res.status === 401) throw new Error(SIGNED_OUT)
+      if (res.status === 429) throw new Error("That's a lot of writing for one day! Come back tomorrow for more.")
       if (!res.ok) {
         const detail = data?.detail?.error ?? data?.error ?? JSON.stringify(data)
         throw new Error(`Submit failed (${res.status}): ${detail}`)
@@ -500,7 +495,6 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
       if (data.mastery_level_after != null) {
         setCard(prev => ({ ...prev, mastery: data.mastery_level_after as number }))
       }
-      if (isGuest) showToast("Guest mode — sign in to save your progress")
       setPhase("awaiting_action")
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Something went wrong."
@@ -586,9 +580,7 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
           <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${SCAFFOLD_COLOR[currentScaffold]}`}>
             {SCAFFOLD_LABEL[currentScaffold]}
           </span>
-          {isGuest
-            ? <span className="text-xs text-gray-400">Guest</span>
-            : <MasteryDots level={card.mastery} />}
+          <MasteryDots level={card.mastery} />
         </div>
       </div>
       </div>
@@ -735,12 +727,6 @@ export default function WritingClient({ cardId, word, definition, mastery, userI
         </div>
       )}
 
-      {/* Guest toast */}
-      {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-sm px-5 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap">
-          {toast}
-        </div>
-      )}
     </div>
   )
 }

@@ -66,6 +66,16 @@ async def get_card_and_user_card(card_id: str, user_id: str) -> dict:
     }
 
 
+async def count_attempts_last_day(user_id: str) -> int:
+    """Writing attempts this user made in the last 24 hours (for the daily limit)."""
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        return await conn.fetchval(
+            "SELECT COUNT(*) FROM writing_attempts WHERE user_id = $1 AND created_at > NOW() - INTERVAL '24 hours'",
+            uuid_mod.UUID(user_id),
+        )
+
+
 async def save_attempt_and_mastery(
     *,
     attempt_id:           str,

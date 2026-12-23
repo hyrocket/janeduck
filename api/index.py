@@ -15,12 +15,14 @@ load_dotenv(_root / ".env.local", override=False)
 load_dotenv(_root / ".env", override=False)
 load_dotenv()
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from a2wsgi import ASGIMiddleware
 from langgraph.types import Command
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
+from security import require_user
+from workflows.db import count_attempts_last_day
 from workflows.graph import build_writing_graph
 from models.writing import StartWritingRequest, SubmitWritingRequest, ActionRequest
 
@@ -41,6 +43,17 @@ def _conninfo() -> str:
 
 def _config(thread_id: str) -> dict:
     return {"configurable": {"thread_id": thread_id}}
+
+
+def _daily_limit() -> int:
+    return int(os.environ.get("WRITING_DAILY_LIMIT") or 100)
+
+
+async def _own_thread(graph, thread_id: str, user_id: str) -> None:
+    """404 unless this writing thread was started by this user."""
+    snap = await graph.aget_state(_config(thread_id))
+    if snap.values.get("user_id") != user_id:
+        raise HTTPException(404, "Writing session not found")
 
 
 def _interrupt_value(snap) -> dict | None:
@@ -67,7 +80,7 @@ def health():
 
 
 @fastapi_app.post("/writing/start")
-async def start_writing(req: StartWritingRequest):
+async def start_writing(req: StartWritingRequest, user_id: str = Depends(require_user)):
     async with AsyncPostgresSaver.from_conn_string(_conninfo()) as checkpointer:
         await checkpointer.setup()
         graph     = build_writing_graph(checkpointer)
@@ -76,9 +89,8 @@ async def start_writing(req: StartWritingRequest):
             "card_id":                  req.card_id,
             "word":                     req.word,
             "definition":               req.definition,
-            "user_id":                  req.user_id,
+            "user_id":                  user_id,
             "session_id":               req.session_id,
-            "mastery_level":            req.mastery_level,
             "is_first_word_in_session": req.is_first_word_in_session,
         }
         await graph.ainvoke(initial, config=_config(thread_id))
@@ -92,10 +104,13 @@ async def start_writing(req: StartWritingRequest):
 
 
 @fastapi_app.post("/writing/submit")
-async def submit_writing(req: SubmitWritingRequest):
+async def submit_writing(req: SubmitWritingRequest, user_id: str = Depends(require_user)):
     async with AsyncPostgresSaver.from_conn_string(_conninfo()) as checkpointer:
         await checkpointer.setup()
         graph = build_writing_graph(checkpointer)
+        await _own_thread(graph, req.thread_id, user_id)
+        if await count_attempts_last_day(user_id) >= _daily_limit():
+            raise HTTPException(429, "Daily writing limit reached")
         try:
             await graph.ainvoke(
                 Command(resume=req.user_text),
@@ -137,10 +152,11 @@ async def submit_writing(req: SubmitWritingRequest):
 
 
 @fastapi_app.post("/writing/action")
-async def choose_action(req: ActionRequest):
+async def choose_action(req: ActionRequest, user_id: str = Depends(require_user)):
     async with AsyncPostgresSaver.from_conn_string(_conninfo()) as checkpointer:
         await checkpointer.setup()
         graph = build_writing_graph(checkpointer)
+        await _own_thread(graph, req.thread_id, user_id)
         try:
             await graph.ainvoke(
                 Command(resume=req.action),
