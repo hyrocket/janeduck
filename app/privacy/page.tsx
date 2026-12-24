@@ -14,19 +14,6 @@ const KEPT = [
   { what: "Your decks, stars, ratings and progress", why: "To choose what to practise next and show your progress." },
 ]
 
-const HELPERS = [
-  {
-    who: "Google",
-    does: "Signs you in. It tells us your email, name and photo link. We save only the email; the rest stays in your browser while you are signed in. Google also turns words into audio, and for that gets only the word, not who you are.",
-  },
-  {
-    who: "OpenAI",
-    does: "Reads your sentence, the word and its meaning to write feedback, and fills in new cards. We don't send your name or email. OpenAI doesn't use this to train its AI, and normally deletes it within 30 days.",
-  },
-  { who: "Neon", does: "Stores our database." },
-  { who: "Vercel", does: "Runs our website. Like most websites, it logs visits, including the IP address, to keep the site safe." },
-]
-
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="bg-white rounded-2xl shadow-sm p-5 space-y-3">
@@ -79,16 +66,23 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Who helps us run JaneDuck">
-          <dl className="space-y-3">
-            {HELPERS.map(({ who, does }) => (
-              <div key={who}>
-                <dt className="font-semibold text-gray-800">{who}</dt>
-                <dd>{does}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>These companies may handle your information outside Singapore, for example in the United States.</p>
+        <Section title="Who else sees your information">
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              <b>AI feedback:</b> an AI service (OpenAI) reads your sentence, the word and its meaning, and fills in new cards. We
+              don&apos;t send your name or email. It doesn&apos;t use this to train its AI, and normally deletes it within 30 days.
+            </li>
+            <li>
+              <b>Signing in:</b> Google tells us your email, name and photo link. We save only the email. The rest stays in your
+              browser while you are signed in.
+            </li>
+            <li><b>Word audio:</b> Google turns words into audio. It gets only the word, not who you are.</li>
+          </ul>
+          <p className="text-xs text-gray-500">
+            Our website and data are hosted by cloud providers (Vercel and Neon). Like most websites, visits are logged, including
+            the IP address, to keep the site safe. These companies may handle your information outside Singapore, for example in
+            the United States.
+          </p>
         </Section>
 
         <Section title="How long we keep it">
