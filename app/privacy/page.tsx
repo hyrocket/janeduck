@@ -66,22 +66,14 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Who else sees your information">
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              <b>AI feedback:</b> an AI service (OpenAI) reads your sentence, the word and its meaning, and fills in new cards. We
-              don&apos;t send your name or email. It doesn&apos;t use this to train its AI, and normally deletes it within 30 days.
-            </li>
-            <li>
-              <b>Signing in:</b> Google tells us your email, name and photo link. We save only the email. The rest stays in your
-              browser while you are signed in.
-            </li>
-            <li><b>Word audio:</b> Google turns words into audio. It gets only the word, not who you are.</li>
-          </ul>
-          <p className="text-xs text-gray-500">
-            Our website and data are hosted by cloud providers (Vercel and Neon). Like most websites, visits are logged, including
-            the IP address, to keep the site safe. These companies may handle your information outside Singapore, for example in
-            the United States.
+        <Section title="How your information is handled">
+          <p>
+            Other companies help us run JaneDuck, and they get only what they need for their part (AI feedback: OpenAI, sign-in and
+            word audio: Google, website: Vercel, storage: Neon). For AI feedback we send your sentence, the word and its meaning,
+            but not your name or email. It is not used to train AI, and is normally deleted within 30 days. When you sign in,
+            Google tells us your email, name and photo link, and we save only the email. Like most websites, we log visits,
+            including the IP address, to keep the site safe. These companies may handle your information outside Singapore, for
+            example in the United States.
           </p>
         </Section>
 
