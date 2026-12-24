@@ -23,22 +23,24 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async signIn({ account, profile }) {
       if (account?.provider === "google" && (profile as { sub?: string }).sub) {
         const userId = googleSubToUUID((profile as { sub: string }).sub)
-        const email = (profile as { email?: string }).email
-        if (email) {
-          await sql`
-            INSERT INTO user_profiles (user_id, email)
-            VALUES (${userId}, ${email})
-            ON CONFLICT (user_id) DO UPDATE SET email = EXCLUDED.email
-          `
-        }
+        const email = (profile as { email?: string }).email ?? null
+        await sql`
+          INSERT INTO user_profiles (user_id, email)
+          VALUES (${userId}, ${email})
+          ON CONFLICT (user_id) DO UPDATE SET email = COALESCE(EXCLUDED.email, user_profiles.email)
+        `
       }
       return true
     },
-    jwt({ token, account, profile }) {
+    async jwt({ token, account, profile }) {
       // On first sign-in (account present), pin userId to Google's stable sub → UUID v5.
       // On subsequent requests account/profile are absent; token.userId persists from cookie.
       if (account?.provider === "google" && (profile as { sub?: string })?.sub) {
         token.userId = googleSubToUUID((profile as { sub: string }).sub)
+      } else if (token.userId) {
+        // A deleted account has no profile: end its sessions on every device, so nothing is saved for it again.
+        const rows = await sql`SELECT 1 FROM user_profiles WHERE user_id = ${token.userId as string} LIMIT 1`
+        if (rows.length === 0) return null
       }
       return token
     },

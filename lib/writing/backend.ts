@@ -28,24 +28,29 @@ export function signInRequired() {
   return NextResponse.json({ error: "Please sign in to use Writing." }, { status: 401 })
 }
 
-/** Forward a request to the Python writing API on behalf of a signed-in user. */
+/** Call the Python API on behalf of a signed-in user. Throws if it can't be reached. */
+export async function callPython(path: string, userId: string, body: unknown): Promise<Response> {
+  const res = await fetch(`${PYTHON}${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      // Not "Authorization": fetch drops that header when a redirect changes the domain.
+      "X-JaneDuck-User": signUserToken(userId),
+    },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  })
+  if (res.status === 401) {
+    // The user is signed in, so this is a server setup problem (different AUTH_SECRET), not theirs.
+    throw new Error("Python API rejected the user token — check AUTH_SECRET on both sides")
+  }
+  return res
+}
+
+/** Forward a request to the Python writing API and pass its answer on. */
 export async function forwardToWriting(path: "start" | "submit" | "action", userId: string, body: unknown) {
   try {
-    const res = await fetch(`${PYTHON}/writing/${path}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        // Not "Authorization": fetch drops that header when a redirect changes the domain.
-        "X-JaneDuck-User": signUserToken(userId),
-      },
-      body: JSON.stringify(body),
-      cache: "no-store",
-    })
-    if (res.status === 401) {
-      // The user is signed in, so this is a server setup problem (different AUTH_SECRET), not theirs.
-      console.error("[writing] Python API rejected the user token — check AUTH_SECRET on both sides")
-      return NextResponse.json({ error: "Writing is unavailable right now." }, { status: 503 })
-    }
+    const res = await callPython(`/writing/${path}`, userId, body)
     return NextResponse.json(await res.json(), { status: res.status })
   } catch (err) {
     console.error("[writing] Python API call failed:", err)

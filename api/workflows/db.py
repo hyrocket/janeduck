@@ -11,6 +11,17 @@ import asyncpg
 
 _pool: Optional[asyncpg.Pool] = None
 
+# How many times a user started Writing today. Starting a new word asks the LLM for an introduction,
+# so it is limited too. Also in lib/db/schema.sql.
+_WRITING_STARTS_TABLE = """
+    CREATE TABLE IF NOT EXISTS writing_starts (
+      user_id UUID NOT NULL,
+      day     DATE NOT NULL DEFAULT CURRENT_DATE,
+      count   INT  NOT NULL DEFAULT 1,
+      PRIMARY KEY (user_id, day)
+    )
+"""
+
 
 async def _set_json_codec(conn: asyncpg.Connection) -> None:
     await conn.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
@@ -25,7 +36,12 @@ async def get_pool() -> asyncpg.Pool:
             raise ValueError("DATABASE_URL not set")
         # min_size=1 keeps one warm connection for local dev.
         # For Vercel serverless use the Neon pooler URL in DATABASE_URL.
-        _pool = await asyncpg.create_pool(url, min_size=1, max_size=5, init=_set_json_codec)
+        pool = await asyncpg.create_pool(url, min_size=1, max_size=5, init=_set_json_codec)
+        try:
+            await pool.execute(_WRITING_STARTS_TABLE)
+        except (asyncpg.UniqueViolationError, asyncpg.DuplicateTableError):
+            pass  # another instance created it at the same moment
+        _pool = pool
     return _pool
 
 
@@ -74,6 +90,41 @@ async def count_attempts_last_day(user_id: str) -> int:
             "SELECT COUNT(*) FROM writing_attempts WHERE user_id = $1 AND created_at > NOW() - INTERVAL '24 hours'",
             uuid_mod.UUID(user_id),
         )
+
+
+async def count_start_today(user_id: str) -> int:
+    """Record that this user started Writing, and return how often they did today."""
+    pool = await get_pool()
+    return await pool.fetchval(
+        """
+        INSERT INTO writing_starts (user_id) VALUES ($1)
+        ON CONFLICT (user_id, day) DO UPDATE SET count = writing_starts.count + 1
+        RETURNING count
+        """,
+        uuid_mod.UUID(user_id),
+    )
+
+
+async def delete_account(user_id: str) -> None:
+    """
+    Delete everything stored for a user, in one transaction: writing (including the copies in the
+    LangGraph checkpoints), progress, own decks with their cards, and the profile.
+    The checkpoint tables must exist (AsyncPostgresSaver.setup()).
+    """
+    uid  = uuid_mod.UUID(user_id)
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            threads = [r["thread_id"] for r in await conn.fetch(
+                "SELECT DISTINCT thread_id FROM checkpoints WHERE checkpoint->'channel_values'->>'user_id' = $1",
+                user_id,
+            )]
+            for table in ("checkpoint_writes", "checkpoint_blobs", "checkpoints"):
+                await conn.execute(f"DELETE FROM {table} WHERE thread_id = ANY($1::text[])", threads)
+            for table in ("writing_attempts", "study_sessions", "user_cards", "writing_starts"):
+                await conn.execute(f"DELETE FROM {table} WHERE user_id = $1", uid)
+            await conn.execute("DELETE FROM decks WHERE owner_id = $1 AND deck_type = 'user'", uid)
+            await conn.execute("DELETE FROM user_profiles WHERE user_id = $1", uid)
 
 
 async def save_attempt_and_mastery(

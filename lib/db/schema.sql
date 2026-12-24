@@ -175,6 +175,16 @@ CREATE INDEX IF NOT EXISTS idx_writing_attempts_user_card ON writing_attempts(us
 CREATE INDEX IF NOT EXISTS idx_writing_attempts_session ON writing_attempts(session_id);
 
 -- ============================================================
+-- 6. writing_starts (daily limit; also created by api/workflows/db.py)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS writing_starts (
+  user_id UUID NOT NULL,
+  day     DATE NOT NULL DEFAULT CURRENT_DATE,
+  count   INT  NOT NULL DEFAULT 1,
+  PRIMARY KEY (user_id, day)
+);
+
+-- ============================================================
 -- updated_at trigger
 -- ============================================================
 CREATE OR REPLACE FUNCTION update_updated_at()

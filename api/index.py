@@ -22,7 +22,7 @@ from langgraph.types import Command
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 from security import require_user
-from workflows.db import count_attempts_last_day
+from workflows.db import count_attempts_last_day, count_start_today, delete_account
 from workflows.graph import build_writing_graph
 from models.writing import StartWritingRequest, SubmitWritingRequest, ActionRequest
 
@@ -47,6 +47,10 @@ def _config(thread_id: str) -> dict:
 
 def _daily_limit() -> int:
     return int(os.environ.get("WRITING_DAILY_LIMIT") or 100)
+
+
+def _daily_start_limit() -> int:
+    return int(os.environ.get("WRITING_DAILY_START_LIMIT") or 200)
 
 
 async def _own_thread(graph, thread_id: str, user_id: str) -> None:
@@ -81,6 +85,8 @@ def health():
 
 @fastapi_app.post("/writing/start")
 async def start_writing(req: StartWritingRequest, user_id: str = Depends(require_user)):
+    if await count_start_today(user_id) > _daily_start_limit():
+        raise HTTPException(429, "Daily writing limit reached")
     async with AsyncPostgresSaver.from_conn_string(_conninfo()) as checkpointer:
         await checkpointer.setup()
         graph     = build_writing_graph(checkpointer)
@@ -176,6 +182,14 @@ async def choose_action(req: ActionRequest, user_id: str = Depends(require_user)
             "status":    "awaiting_user_text",
             **_prompt_context(state),
         }
+
+
+@fastapi_app.post("/account/delete")
+async def delete_my_account(user_id: str = Depends(require_user)):
+    async with AsyncPostgresSaver.from_conn_string(_conninfo()) as checkpointer:
+        await checkpointer.setup()
+    await delete_account(user_id)
+    return {"ok": True}
 
 
 # Vercel Python Function handler (WSGI).

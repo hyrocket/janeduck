@@ -70,9 +70,12 @@ export default async function LandingPage() {
       </div>
 
       {/* Footer */}
-      <p className="text-center text-xs text-gray-300 pb-8">
-        Built for Singapore secondary students 🇸🇬
-      </p>
+      <div className="text-center text-xs pb-6">
+        <p className="text-gray-300">Built for Singapore secondary students 🇸🇬</p>
+        <Link href="/privacy" className="inline-flex items-center min-h-[44px] px-3 text-gray-500 underline hover:text-gray-700">
+          Privacy
+        </Link>
+      </div>
     </main>
   )
 }

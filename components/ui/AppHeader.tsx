@@ -21,6 +21,7 @@ export async function AppHeader({ className = "mb-6" }: { className?: string }) 
       </div>
       <div className="flex items-center gap-3">
       <HeaderNav />
+      {session && <Link href="/account" className="btn-ghost text-xs">Account</Link>}
       {session ? (
         <form action={async () => { "use server"; await signOut({ redirectTo: "/" }) }}>
           <button type="submit" className="btn-ghost text-xs">Sign out</button>

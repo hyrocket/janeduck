@@ -62,6 +62,7 @@ interface Props {
   sessionId: string | null
 }
 
+const DAILY_LIMIT = "That's a lot of writing for one day! Come back tomorrow for more."
 const SIGNED_OUT = "You're signed out. Please sign in again to keep writing."
 
 // ── Sub-components ────────────────────────────────────────────
@@ -398,6 +399,10 @@ export default function WritingClient({ cardId, word, definition, mastery, sessi
         setError(SIGNED_OUT)
         return
       }
+      if (res.status === 429) {
+        setError(DAILY_LIMIT)
+        return
+      }
       if (!res.ok) throw new Error("Failed to start writing session")
       const data = await res.json()
 
@@ -465,7 +470,7 @@ export default function WritingClient({ cardId, word, definition, mastery, sessi
       })
       const data = await res.json()
       if (res.status === 401) throw new Error(SIGNED_OUT)
-      if (res.status === 429) throw new Error("That's a lot of writing for one day! Come back tomorrow for more.")
+      if (res.status === 429) throw new Error(DAILY_LIMIT)
       if (!res.ok) {
         const detail = data?.detail?.error ?? data?.error ?? JSON.stringify(data)
         throw new Error(`Submit failed (${res.status}): ${detail}`)
@@ -722,6 +727,7 @@ export default function WritingClient({ cardId, word, definition, mastery, sessi
               </svg>
             </button>
           </div>
+          <p className="text-xs text-gray-400 mt-1.5 px-1">Leave out full names, your school and phone numbers.</p>
           <p className="hidden [@media(hover:hover)]:block text-xs text-gray-300 mt-1.5 px-1">Enter to send · Shift+Enter for new line</p>
         </div>
         </div>
